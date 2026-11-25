@@ -169,7 +169,7 @@ claude() {
   )
 }
 
-. "$HOME/.local/bin/env"
+[[ ":$PATH:" == *":$HOME/.local/bin:"* ]] || export PATH="$HOME/.local/bin:$PATH"
 export PATH=$PATH:$HOME/.maestro/bin
 
 if [[ -f ~/dotfiles/private/zshrc ]]; then
