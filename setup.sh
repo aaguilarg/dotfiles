@@ -233,6 +233,11 @@ for script in "$DOTFILES/bin"/* "$DOTFILES/private/bin"/*; do
   check_and_add_symlink "$script" "$HOME/.local/bin/$(basename "$script")"
 done
 
+for hook in "$DOTFILES/private/claude/hooks"/*; do
+  [[ -f "$hook" ]] || continue
+  check_and_add_symlink "$hook" "$HOME/.claude/hooks/$(basename "$hook")"
+done
+
 if [[ -d "$DOTFILES/.git" ]]; then
   if [[ "$(git -C "$DOTFILES" config --get core.hooksPath)" == ".githooks" ]]; then
     echo -e "  ${GREEN}✓${NC} git hooks: .githooks"
@@ -418,6 +423,12 @@ if [[ " ${PREVIEW_ITEMS[*]} " =~ " symlinks " ]]; then
   for script in "$DOTFILES/bin"/* "$DOTFILES/private/bin"/*; do
     [[ -f "$script" ]] || continue
     ln -sf "$script" "$HOME/.local/bin/$(basename "$script")"
+  done
+
+  mkdir -p "$HOME/.claude/hooks"
+  for hook in "$DOTFILES/private/claude/hooks"/*; do
+    [[ -f "$hook" ]] || continue
+    ln -sf "$hook" "$HOME/.claude/hooks/$(basename "$hook")"
   done
 
   if [[ -d "$DOTFILES/.git" ]]; then
