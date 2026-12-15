@@ -155,7 +155,6 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
   "skillOverrides": {
     "hub-update": "off",
     "qa-recreate": "off",
@@ -227,7 +226,8 @@
       "effortLevel": "xhigh"
     },
     "claude-opus-5-5": {
-      "effortLevel": "xhigh"
+      "effortLevel": "xhigh",
+      "autoCompactWindow": "auto"
     }
   },
   "skipWorkflowUsageWarning": true,
