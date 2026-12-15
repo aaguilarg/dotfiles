@@ -40,6 +40,7 @@ All code, tests, QA scripts, variable and helper names in English. User-facing c
 - Navigation handlers arrive via props; components don't wire navigation directly.
 - Match/reuse existing sheets and modals before creating new intermediate ones; keep scope minimal.
 - Verify Figma colors by hex (pixel-sample the swatch), never by variable label; check displayed values/amounts against the mocks before finishing.
+- React: avoid `useEffect` whenever something else works. Derive values during render, react to events in their handlers, adjust state during render when a prop changes, let the data-fetching library (React Query) own fetching, and pass content as `children` instead of reporting state up through a callback. An effect is only for syncing with something outside React (timers, subscriptions, animations, native APIs), with its cleanup.
 
 # Shell & tooling habits (fewer permission prompts)
 
