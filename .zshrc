@@ -175,3 +175,6 @@ export PATH=$PATH:$HOME/.maestro/bin
 if [[ -f ~/dotfiles/private/zshrc ]]; then
   source ~/dotfiles/private/zshrc
 fi
+
+# opencode
+export PATH=$HOME/.opencode/bin:$PATH
