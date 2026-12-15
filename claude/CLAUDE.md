@@ -35,6 +35,12 @@
 
 All code, tests, QA scripts, variable and helper names in English. User-facing copy and script *output* may be Spanish.
 
+# Commits (any project)
+
+- A refactor of existing code (moving a component into a folder, renaming, extracting) is its own commit, with no behavior change; the new feature goes in a separate commit on top. Mixed together, a move reads as a whole-file delete and add, and the new lines get lost in it.
+- A new model method, predicate or constant and its spec go in their own commit, before the commit that uses them (policy, admin, job). Never fold them into the consumer's commit, review fixups included.
+- On a multi-commit branch, a later commit never edits lines an earlier commit of the same branch added. When later work needs those lines in another shape, give them that shape in the earlier commit and keep the later one additive. Before folding a fixup into a commit, check whether it touches lines from an earlier one; if so, split it and fold that part into the commit that introduced them.
+
 # Frontend/UI (RN + Vue)
 
 - Navigation handlers arrive via props; components don't wire navigation directly.
