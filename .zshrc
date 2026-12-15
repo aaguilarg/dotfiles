@@ -150,6 +150,19 @@ function adb-reverse-dev-ports() {
     adb -s "$device" reverse tcp:9000 tcp:9000 &&
     adb -s "$device" reverse tcp:3000 tcp:3000
 }
+
+# Records the screen until Ctrl+C (or screenrecord's 3-minute cap), pulls the video, then deletes it from the device.
+function adb-record() {
+    local destination=${1:?usage: adb-record <destination.mp4> [device]}
+    local device=${2:-emulator-5554}
+    local remote=/sdcard/adb-record.mp4
+    (
+        trap 'true' INT
+        adb -s "$device" shell screenrecord "$remote"
+        sleep 2
+        adb -s "$device" pull "$remote" "$destination" && adb -s "$device" shell rm "$remote"
+    )
+}
 alias vim=nvim
 
 # Not `op run`: it stays between the shell and claude and swallows Ctrl-Z, hanging the terminal.
