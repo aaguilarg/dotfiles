@@ -163,6 +163,13 @@ function adb-record() {
         adb -s "$device" pull "$remote" "$destination" && adb -s "$device" shell rm "$remote"
     )
 }
+
+# Saves a full-resolution screenshot of the device; removes the file if the capture fails.
+function adb-shot() {
+    local destination=${1:?usage: adb-shot <destination.png> [device]}
+    local device=${2:-emulator-5554}
+    adb -s "$device" exec-out screencap -p > "$destination" || { rm -f "$destination"; return 1; }
+}
 alias vim=nvim
 
 # Not `op run`: it stays between the shell and claude and swallows Ctrl-Z, hanging the terminal.
